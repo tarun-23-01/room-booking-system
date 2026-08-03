@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Book {{ room.name }}{% endblock %}
+{% block content %}
+<h1>Book {{ room.name }}</h1>
+<p class="muted">{{ room.location }} · Capacity {{ room.capacity }}</p>
+
+<div class="card narrow">
+    <form method="POST">
+        <label>Start time
+            <input type="datetime-local" name="start_time" required>
+        </label>
+        <label>End time
+            <input type="datetime-local" name="end_time" required>
+        </label>
+        <label>Purpose (optional)
+            <input type="text" name="purpose" placeholder="e.g. Group study session">
+        </label>
+        <button type="submit">Confirm booking</button>
+    </form>
+</div>
+
+<h2>Upcoming bookings for this room</h2>
+{% if existing_bookings %}
+<table>
+    <thead><tr><th>Start</th><th>End</th></tr></thead>
+    <tbody>
+        {% for b in existing_bookings %}
+        <tr><td>{{ b.start_time.replace('T', ' ') }}</td><td>{{ b.end_time.replace('T', ' ') }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">No upcoming bookings for this room.</p>
+{% endif %}
+<a href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a>
+{% endblock %}

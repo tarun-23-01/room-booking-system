@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>All bookings</h1>
+<table>
+    <thead>
+        <tr><th>Room</th><th>User</th><th>Email</th><th>Start</th><th>End</th><th>Purpose</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.room_name }}</td>
+            <td>{{ b.user_name }}</td>
+            <td>{{ b.email }}</td>
+            <td>{{ b.start_time.replace('T', ' ') }}</td>
+            <td>{{ b.end_time.replace('T', ' ') }}</td>
+            <td>{{ b.purpose or '-' }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('cancel', booking_id=b.id) }}" onsubmit="return confirm('Cancel this booking?');">
+                    <button type="submit" class="link-btn">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
